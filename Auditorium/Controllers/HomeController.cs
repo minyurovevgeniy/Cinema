@@ -68,10 +68,17 @@ namespace AuditoriumManagement.Controllers
 
             List<Auditorium> auditoriums = db.Auditoriums.Where(a => a.Id == 1).ToList<Auditorium>();
 
-            //var jsonUser = "{\"response:\"" +JsonConvert.SerializeObject(auditoriums)+"}";
-            //var jsonUser = "{\"response\":"+JsonConvert.SerializeObject(auditoriums, Formatting.Indented)+"}";
             return Ok(auditoriums);
         }
 
+        [HttpGet]
+        public ActionResult<Seat> GetOccupiedSeats()
+        {
+            ApplicationDbContext db = new ApplicationDbContext(new DbContextOptions<ApplicationDbContext>());
+
+            List<Seat> occipiedSeats = db.Seats.Where(a => a.AuditoriumId == 1).ToList<Seat>();
+
+            return Ok(occipiedSeats);
+        }
     }
 }

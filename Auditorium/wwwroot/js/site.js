@@ -15,6 +15,7 @@
             type: "GET",
             url: "../Home/GetSeats",
             dataType: "json",
+            async:false,
             success: function(response)
             {
                 var content = "";
@@ -35,5 +36,22 @@
                 $("#rows_and_places").html(content);
             },
             error: function(xml) { alert("error") }
+        });
+
+    $.ajax(
+        {
+            type: "GET",
+            url: "../Home/GetOccupiedSeats",
+            dataType: "json",
+            async: false,
+            success: function (response)
+            {
+                console.log(response)
+                var rows = response[0].row;
+                var place = response[0].place;
+                
+                $('.label__kids[data-id="' + rows + '_' + place + '"]').addClass("selected");
+            },
+            error: function (xml) { alert("error") }
         });
 })
