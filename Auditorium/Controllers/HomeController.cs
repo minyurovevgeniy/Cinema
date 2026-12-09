@@ -34,24 +34,40 @@ namespace AuditoriumManagement.Controllers
         }
 
         [HttpPost]
-        public IActionResult ChooseSeat(string seat)
+        public IActionResult ChooseSeat(string[] selectedSeats)
         {
             ApplicationDbContext db = new ApplicationDbContext(new DbContextOptions<ApplicationDbContext>());
-            int row = int.Parse(seat.Split('_')[0]);
-            int place = int.Parse(seat.Split('_')[1]);
+            int auditoriumId = 0;
+            var seats = db.Seats.Where(x => x.AuditoriumId == 9).ToList<Seat>();
+            if (seats.Count>0)
+            {
+                auditoriumId = seats[0].AuditoriumId;
+            }
+            db.Seats.RemoveRange(seats);
 
-            Auditorium room = new Auditorium();
-            room.AuditoriumNumber = 2;
+            Seat seatToAdd;
 
-            Seat seatToAdd = new Seat();
+            /*
+            var room = new Auditorium();
+            room.AuditoriumNumber = 1;
 
-            seatToAdd.Row = row;
-            seatToAdd.Place = place;
+            room.RowsCount = 2;
+            room.PlacesCount = 3;
+            */
 
-            seatToAdd.Auditorium = room;
+            foreach (string seat in selectedSeats)
+            {
+                seatToAdd = new Seat();
 
-            db.Auditoriums.Add(room);
-            db.Seats.Add(seatToAdd);
+                seatToAdd.Row = int.Parse(seat.Split('_')[0]);
+                seatToAdd.Place = int.Parse(seat.Split('_')[1]);
+
+                seatToAdd.AuditoriumId = auditoriumId;
+
+                db.Seats.Add(seatToAdd);
+            }
+
+            
 
             db.SaveChanges();
 
@@ -63,10 +79,10 @@ namespace AuditoriumManagement.Controllers
         {
             ApplicationDbContext db = new ApplicationDbContext(new DbContextOptions<ApplicationDbContext>());
 
-            int rowsCount = db.Auditoriums.Where(a => a.Id == 1).FirstOrDefault<Auditorium>().RowsCount;
-            int seatsCount = db.Auditoriums.Where(a => a.Id == 1).FirstOrDefault<Auditorium>().PlacesCount;
+            int rowsCount = db.Auditoriums.Where(a => a.Id == 9).FirstOrDefault<Auditorium>().RowsCount;
+            int seatsCount = db.Auditoriums.Where(a => a.Id == 9).FirstOrDefault<Auditorium>().PlacesCount;
 
-            List<Auditorium> auditoriums = db.Auditoriums.Where(a => a.Id == 1).ToList<Auditorium>();
+            List<Auditorium> auditoriums = db.Auditoriums.Where(a => a.Id == 9).ToList<Auditorium>();
 
             return Ok(auditoriums);
         }
@@ -76,7 +92,7 @@ namespace AuditoriumManagement.Controllers
         {
             ApplicationDbContext db = new ApplicationDbContext(new DbContextOptions<ApplicationDbContext>());
 
-            List<Seat> occipiedSeats = db.Seats.Where(a => a.AuditoriumId == 1).ToList<Seat>();
+            List<Seat> occipiedSeats = db.Seats.Where(a => a.AuditoriumId == 9).ToList<Seat>();
 
             return Ok(occipiedSeats);
         }

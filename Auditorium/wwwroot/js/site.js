@@ -1,9 +1,5 @@
 ﻿$(function ()
 {
-	//alert("OK!");
-
-	$(".label__kids").addClass("unselected");
-
 	$("body").on("click", ".input__kids", function()
 	{
 		var seatId = $(this).attr("data-id");
@@ -27,11 +23,13 @@
                     {
                         content +=
                             '<label data-id="' + i + '_' + j + '" class="label__kids unselected" for="a">' +
-                            '<input data-id="' + i + '_' + j + '" class="input__kids" type="checkbox" value="' + i + '_' + j + '" name="seat" id="a">' +
+                            '<input data-id="' + i + '_' + j + '" class="input__kids" type="checkbox" value="' + i + '_' + j + '" name="selectedSeats[]" id="a">' +
                             '</label>';
                     }
                     content += '<br>';
                 }
+
+                content += '<input type="submit" />';
 
                 $("#rows_and_places").html(content);
             },
@@ -46,11 +44,16 @@
             async: false,
             success: function (response)
             {
-                console.log(response)
-                var rows = response[0].row;
-                var place = response[0].place;
-                
-                $('.label__kids[data-id="' + rows + '_' + place + '"]').addClass("selected");
+                console.log(response);
+                var length = response.length;
+
+                for (var i = 0; i < length; i++)
+                {
+                    $('.label__kids[data-id="' + response[i].row + '_' + response[i].place + '"]').addClass("selected");
+                    $('.label__kids[data-id="' + response[i].row + '_' + response[i].place + '"]').removeClass("unselected");
+
+                    $('.input__kids[value=' + response[i].row + '_' + response[i].place + ']').prop('checked', true);
+                }
             },
             error: function (xml) { alert("error") }
         });
