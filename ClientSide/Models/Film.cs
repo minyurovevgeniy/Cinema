@@ -1,6 +1,6 @@
 ﻿namespace ClientSide.Models
 {
-    public class Films: Entity
+    public class Film: Entity
     {
         public string Title;
         public ushort DurationMinutes;
