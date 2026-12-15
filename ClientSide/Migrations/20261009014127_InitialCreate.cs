@@ -3,7 +3,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace AuditoriumManagement.Migrations
+namespace ClientSide.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

@@ -1,11 +1,11 @@
-using AuditoriumManagement.Models;
+using ClientSide.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using System.Diagnostics;
 using System.Text.Json.Serialization;
 
-namespace AuditoriumManagement.Controllers
+namespace ClientSide.Controllers
 {
     public class HomeController : Controller
     {
@@ -46,14 +46,6 @@ namespace AuditoriumManagement.Controllers
             db.Seats.RemoveRange(seats);
 
             Seat seatToAdd;
-
-            /*
-            var room = new Auditorium();
-            room.AuditoriumNumber = 1;
-
-            room.RowsCount = 2;
-            room.PlacesCount = 3;
-            */
 
             foreach (string seat in selectedSeats)
             {

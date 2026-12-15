@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace AuditoriumManagement.Models
+namespace ClientSide.Models
 {
     public class ApplicationDbContext : DbContext
     {

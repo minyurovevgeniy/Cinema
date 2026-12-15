@@ -1,4 +1,4 @@
-namespace AuditoriumManagement.Models
+namespace ClientSide.Models
 {
     public class ErrorViewModel
     {

@@ -1,4 +1,4 @@
-using AuditoriumManagement.Models;
+using ClientSide.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Encodings.Web;
 
