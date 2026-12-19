@@ -6,6 +6,24 @@
 		$(".label__kids[data-id=" + seatId + "]").toggleClass("unselected selected");
 	});
 
+    $("body").on("click", "img", function ()
+    {
+        var filmId = $(this).attr("data-film-id");
+        console.log(filmId);
+        /*
+        $.ajax(
+            {
+                type: "GET",
+                url: "../Film/SetFilm",
+                dataType: "json",
+                async: false,
+                success: function (response) {
+                },
+                error: function (xml) { alert("error") }
+            });
+            */
+    });
+
     $.ajax(
         {
             type: "GET",
