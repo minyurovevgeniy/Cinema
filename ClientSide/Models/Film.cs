@@ -6,5 +6,7 @@
         public ushort DurationMinutes;
         public ushort ReleaseYear;
         public string Description;
+        public string PosterPath;
+        public ushort AgeRating;
     }
 }
