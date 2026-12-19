@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ClientSide.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261215061457_FilmEntity")]
+    [Migration("20261215080014_FilmEntity")]
     partial class FilmEntity
     {
         /// <inheritdoc />
@@ -44,6 +44,19 @@ namespace ClientSide.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Auditoriums");
+                });
+
+            modelBuilder.Entity("ClientSide.Models.Film", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Films");
                 });
 
             modelBuilder.Entity("ClientSide.Models.Seat", b =>

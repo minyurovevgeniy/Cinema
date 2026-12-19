@@ -16,6 +16,7 @@ namespace ClientSide.Models
 
         public DbSet<Seat> Seats { get; set; }
         public DbSet<Auditorium> Auditoriums { get; set; }
+        public DbSet<Film> Films { get; set; }
     }
 
     public class Seat : Entity
@@ -26,10 +27,5 @@ namespace ClientSide.Models
         public int Place {  get; set; }
     }
 
-    public class Auditorium : Entity
-    {
-        public int AuditoriumNumber { get; set; }
-        public int RowsCount { get; set; }
-        public int PlacesCount { get; set; }
-    }
+    
 }
