@@ -11,8 +11,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ClientSide.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261121013407_AuditoriumProperties")]
-    partial class AuditoriumProperties
+    [Migration("20261222180913_Film")]
+    partial class Film
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -46,6 +46,40 @@ namespace ClientSide.Migrations
                     b.ToTable("Auditoriums");
                 });
 
+            modelBuilder.Entity("ClientSide.Models.Film", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AgeRating")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PosterPath")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ReleaseYear")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Films");
+                });
+
             modelBuilder.Entity("ClientSide.Models.Seat", b =>
                 {
                     b.Property<int>("Id")
@@ -70,9 +104,9 @@ namespace ClientSide.Migrations
                     b.ToTable("Seats");
                 });
 
-            modelBuilder.Entity("AuditoriumManagement.Models.Seat", b =>
+            modelBuilder.Entity("ClientSide.Models.Seat", b =>
                 {
-                    b.HasOne("AuditoriumManagement.Models.Auditorium", "Auditorium")
+                    b.HasOne("ClientSide.Models.Auditorium", "Auditorium")
                         .WithMany()
                         .HasForeignKey("AuditoriumId")
                         .OnDelete(DeleteBehavior.Cascade)
